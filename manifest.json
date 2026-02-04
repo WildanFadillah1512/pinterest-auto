@@ -1,0 +1,30 @@
+{
+    "manifest_version": 3,
+    "name": "Pinterest Pro Auto Uploader (Background Mode)",
+    "version": "3.0",
+    "description": "Upload massal Pinterest di window terpisah agar bisa multitasking.",
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "https://www.pinterest.com/*",
+        "https://id.pinterest.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.pinterest.com/*",
+                "https://id.pinterest.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ]
+}

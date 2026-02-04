@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pinterest Uploader</title>
+    <style>
+        body {
+            width: 350px;
+            font-family: sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: #E60023;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .container {
+            padding: 15px;
+            background: white;
+            margin: 10px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #E60023;
+            outline: none;
+        }
+
+        .hint {
+            font-size: 10px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background-color: #E60023;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary:hover {
+            background-color: #ad081b;
+        }
+
+        .btn-secondary {
+            background: #efefef;
+            color: #333;
+            margin-top: 8px;
+            padding: 8px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        #status-log {
+            margin-top: 15px;
+            padding: 10px;
+            background: #333;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 11px;
+            border-radius: 6px;
+            height: 60px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .file-upload {
+            border: 2px dashed #ccc;
+            padding: 15px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .file-upload:hover {
+            background-color: #fafafa;
+            border-color: #E60023;
+        }
+
+        .schedule-box {
+            background: #fff0f0;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border: 1px solid #ffcdcd;
+        }
+
+        .schedule-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            color: #E60023;
+            text-transform: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">📌 Pinterest Auto Schedule Fix</div>
+    <div class="container">
+        <div class="form-group">
+            <label>Target Board</label>
+            <input type="text" id="boardName" placeholder="Misal: Inspirasi Rumah">
+            <div style="margin-top: 8px;">
+                <label
+                    style="display: inline-flex; align-items: center; text-transform: none; font-size: 12px; cursor: pointer;">
+                    <input type="checkbox" id="createNewBoard" style="width: auto; margin-right: 6px;">
+                    <span>Buat board baru</span>
+                </label>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Link Tujuan</label>
+            <input type="text" id="linkDest" placeholder="https://...">
+        </div>
+        <div class="form-group">
+            <label>Template Judul</label>
+            <input type="text" id="titleTemplate" value="{filename}">
+        </div>
+        <div class="form-group">
+            <label>Template Deskripsi</label>
+            <textarea id="descTemplate" rows="2" placeholder="Deskripsi pin..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Tags</label>
+            <input type="text" id="tags" placeholder="art, design, viral">
+        </div>
+
+        <div class="schedule-box">
+            <label class="schedule-toggle">
+                <input type="checkbox" id="useSchedule" style="width: auto; margin-right: 8px;">
+                ⏰ Aktifkan Jadwal Otomatis
+            </label>
+
+            <div id="scheduleOptions"
+                style="display: none; margin-top: 10px; border-top: 1px solid #ffcdcd; padding-top: 10px;">
+                <label>Mulai Tanggal & Jam</label>
+                <input type="datetime-local" id="startTime">
+                <div class="hint">⚠️ Sistem akan membulatkan jam ke kelipatan 30 menit terdekat.</div>
+
+                <label style="margin-top: 8px;">Jeda Antar Post (Menit)</label>
+                <select id="scheduleInterval">
+                    <option value="30">30 Menit (Rekomen)</option>
+                    <option value="60">1 Jam</option>
+                    <option value="120">2 Jam</option>
+                    <option value="1440">1 Hari</option>
+                </select>
+            </div>
+        </div>
+
+        <label>Upload Gambar</label>
+        <div class="file-upload" id="fileUploadArea">
+            <span id="fileLabel">Klik untuk pilih gambar</span>
+            <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+        </div>
+        <button id="startBtn" class="btn-primary">MULAI UPLOAD</button>
+        <div id="status-log">Siap menunggu perintah...</div>
+        <button id="resetBtn" class="btn-secondary">Reset Data / Stop</button>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
